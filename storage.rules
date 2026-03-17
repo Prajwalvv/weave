@@ -1,0 +1,55 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user owns the resource
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Helper function to check file size (max 50MB for audio)
+    function isValidAudioSize() {
+      return request.resource.size < 50 * 1024 * 1024;
+    }
+    
+    // Helper function to check content type
+    function isAudioFile() {
+      return request.resource.contentType.matches('audio/.*');
+    }
+    
+    // User-specific audio files
+    match /users/{userId}/courses/{courseId}/audio/{fileName} {
+      // Anyone can read audio files (for playback)
+      allow read: if true;
+      
+      // Only authenticated users can write to their own folder
+      // Must be audio file and under size limit
+      allow write: if isOwner(userId) 
+                   && isAudioFile() 
+                   && isValidAudioSize();
+      
+      // Allow delete for owners
+      allow delete: if isOwner(userId);
+    }
+    
+    // System-generated audio (for server-side uploads)
+    match /system/courses/{courseId}/audio/{fileName} {
+      // Anyone can read
+      allow read: if true;
+      
+      // Only server can write (via Admin SDK, which bypasses rules)
+      // This allows the API route to upload without user auth
+      allow write: if false;
+    }
+    
+    // Fallback: deny all other access
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

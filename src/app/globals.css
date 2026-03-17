@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
+/* ============================================
+   RYLVO THEME - Color Palette
+   ============================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Colors */
+  --graphite-900: #000000;
+  --graphite-700: #191919;
+  --graphite-600: #222222;
+  --cloud-zinc: #D9D9D9;
+  --safety-orange: #7FFF00;
+  --neon-sprout: #99FB40;
+  --paper-white: #FFFFFF;
+  
+  /* Light Mode Colors */
+  --light-bg: #FFFFFF;
+  --light-bg-elevated: #F5F5F5;
+  --light-bg-secondary: #E8E8E8;
+  --light-text: #000000;
+  --light-text-muted: #666666;
+  --light-border: #D1D1D1;
+
+  /* Semantic Mappings - Dark Mode (Default) */
+  --background: var(--graphite-900);
+  --background-elevated: var(--graphite-700);
+  --background-secondary: var(--graphite-600);
+  --foreground: var(--paper-white);
+  --foreground-muted: var(--cloud-zinc);
+  --accent-primary: var(--safety-orange);
+  --accent-secondary: var(--neon-sprout);
+  --border-color: var(--graphite-700);
+  --accent-text: var(--safety-orange);
+}
+
+/* Light Mode */
+:root[data-theme="light"] {
+  --background: var(--light-bg);
+  --background-elevated: var(--light-bg-elevated);
+  --background-secondary: var(--light-bg-secondary);
+  --foreground: var(--light-text);
+  --foreground-muted: var(--light-text-muted);
+  --border-color: var(--light-border);
+  --accent-text: #000000;
 }
 
 @theme inline {
+  /* Background Colors */
   --color-background: var(--background);
+  --color-background-elevated: var(--background-elevated);
+  
+  /* Foreground Colors */
   --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  
+  /* Accent Colors */
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  
+  /* Theme-aware colors - these change based on light/dark mode */
+  --color-graphite-900: var(--background);
+  --color-graphite-800: var(--background-elevated);
+  --color-graphite-700: var(--background-elevated);
+  --color-graphite-600: var(--background-secondary);
+  --color-cloud-zinc: var(--foreground-muted);
+  --color-paper-white: var(--foreground);
+  
+  /* Static accent colors */
+  --color-safety-orange: var(--safety-orange);
+  --color-neon-sprout: var(--neon-sprout);
+  
+  /* Fonts */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--background-elevated);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--background-secondary);
+}
+
+/* Hide Sandpack UI */
+.hidden-sandpack .sp-wrapper,
+.hidden-sandpack .sp-layout,
+.hidden-sandpack .sp-editor {
+  display: none !important;
+}
+
+.hidden-sandpack .sp-preview {
+  display: none !important;
+}
+
+/* Force Canvas to fill container in Video Player */
+.dynamic-video-player canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
 }

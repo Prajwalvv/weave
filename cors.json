@@ -1,0 +1,8 @@
+[
+  {
+    "origin": ["http://localhost:3000", "http://localhost:3001", "http://127.0.0.1:3000", "https://rylvo.com", "https://www.rylvo.com", "https://rylvo-vid.web.app", "https://rylvo-vid.firebaseapp.com"],
+    "method": ["GET", "HEAD", "OPTIONS"],
+    "maxAgeSeconds": 3600,
+    "responseHeader": ["Content-Type", "Content-Length", "Content-Range", "Accept-Ranges"]
+  }
+]
